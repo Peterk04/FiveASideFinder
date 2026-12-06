@@ -1,0 +1,136 @@
+package ie.setu.fiveasidefinder
+
+import android.net.Uri
+import android.os.Bundle
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import org.osmdroid.config.Configuration
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.CopyrightOverlay
+import org.osmdroid.views.overlay.Marker
+import timber.log.Timber
+
+// Show every pitch on one map, with the selected pitch's details underneath.
+class MapListActivity : AppCompatActivity() {
+    private lateinit var mapView: MapView
+
+    private lateinit var txtTitle: TextView
+    private lateinit var txtDescription: TextView
+    private lateinit var imgPlace: ImageView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        // osmdroid needs a user agent before it downloads tiles.
+        Configuration.getInstance().userAgentValue = packageName
+        setContentView(R.layout.activity_map_list)
+
+        // Keep the system bars from covering the screen.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+
+        // Initialise views
+        mapView = findViewById(R.id.mapList)
+        txtTitle = findViewById(R.id.mapTitleText)
+        txtDescription = findViewById(R.id.mapDescText)
+        imgPlace = findViewById(R.id.mapImageView)
+
+        // Configure OpenStreetMap
+        mapView.setTileSource(TileSourceFactory.MAPNIK)
+        mapView.setMultiTouchControls(true)
+
+        // Show map attribution
+        mapView.overlays.add(CopyrightOverlay(this))
+
+        // Load pitches
+        loadMarkers()
+    }
+
+    private fun loadMarkers() {
+
+        val pitches = AppData.pitches.findAll()
+        Timber.d("Showing ${pitches.size} pitches on the map")
+
+        pitches.forEach { pitch ->
+
+            val position = GeoPoint(
+                pitch.latitude,
+                pitch.longitude
+            )
+
+            val marker = Marker(mapView)
+
+            marker.position = position
+            marker.title = pitch.name
+            marker.snippet = pitch.description
+
+            marker.setAnchor(
+                Marker.ANCHOR_CENTER,
+                Marker.ANCHOR_BOTTOM
+            )
+
+            // Handle marker selection
+            marker.setOnMarkerClickListener { _, _ ->
+
+                displayPlace(pitch)
+
+                // Return true to consume the click
+                true
+            }
+
+            mapView.overlays.add(marker)
+        }
+
+        // Centre map on first pitch
+        pitches.firstOrNull()?.let { first ->
+
+            mapView.controller.setZoom(12.0)
+
+            mapView.controller.setCenter(
+                GeoPoint(first.latitude, first.longitude)
+            )
+        }
+
+        mapView.invalidate()
+    }
+
+    private fun displayPlace(pitch: Pitch) {
+
+        txtTitle.text = pitch.name
+
+        txtDescription.text = pitch.description
+
+        if (pitch.imageUri != null) {
+            imgPlace.setImageURI(
+                Uri.parse(pitch.imageUri)
+            )
+        } else {
+            imgPlace.setImageDrawable(null)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mapView.onResume()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        mapView.onPause()
+    }
+
+    override fun onDestroy() {
+        mapView.onDetach()
+        super.onDestroy()
+    }
+}
