@@ -4,6 +4,9 @@
 
     <!-- Let the map download its tiles. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Let the Google map show where the user is. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:name=".MainApp"

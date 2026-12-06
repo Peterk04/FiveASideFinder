@@ -1,7 +1,11 @@
 package ie.setu.fiveasidefinder
 
 import androidx.appcompat.app.AppCompatActivity
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.activity.enableEdgeToEdge
 
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -19,6 +23,14 @@ class GoogleMapActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var binding: ActivityGoogleMapBinding
     // The Application object that holds the shared pitch store.
     private lateinit var app: MainApp
+
+    // Ask for location permission, then show the user's location if it is allowed.
+    private val locationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                showMyLocation()
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,6 +65,19 @@ class GoogleMapActivity : AppCompatActivity(), OnMapReadyCallback {
         pitches.firstOrNull()?.let { first ->
             val position = LatLng(first.latitude, first.longitude)
             mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(position, 12f))
+        }
+
+        showMyLocation()
+    }
+
+    // Show the blue my-location dot, asking for permission first if needed.
+    private fun showMyLocation() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+            == PackageManager.PERMISSION_GRANTED
+        ) {
+            mMap.isMyLocationEnabled = true
+        } else {
+            locationPermission.launch(Manifest.permission.ACCESS_FINE_LOCATION)
         }
     }
 }
