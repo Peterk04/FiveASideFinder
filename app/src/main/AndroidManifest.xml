@@ -33,6 +33,10 @@
         <activity
             android:name=".MapPickerActivity"
             android:exported="false" />
+        <!-- Register the map that shows every pitch. -->
+        <activity
+            android:name=".MapListActivity"
+            android:exported="false" />
         <activity
             android:name=".MarkListActivity"
             android:exported="false"

@@ -36,5 +36,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Add Pitch" />
+
+        <!-- Open the map showing every pitch. -->
+        <Button
+            android:id="@+id/mapButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Map" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
