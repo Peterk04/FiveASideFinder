@@ -22,6 +22,14 @@
 
     <style name="Theme.FiveASideFinder" parent="Base.Theme.FiveASideFinder" />
 
+    <!-- One look for every toolbar in the app. -->
+    <style name="PitchToolbar">
+        <item name="android:background">?attr/colorPrimary</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="titleTextColor">?attr/colorOnPrimary</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Material3.TitleLarge</item>
+    </style>
+
     <!-- Splash screen: the football on pitch green, then the normal theme. -->
     <style name="Theme.FiveASideFinder.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/pitch_green</item>

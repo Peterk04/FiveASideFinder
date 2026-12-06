@@ -14,13 +14,10 @@
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbarAdd"
-            android:background="?attr/colorPrimary"
-            app:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
-            app:titleTextColor="?attr/colorOnPrimary"
+            style="@style/PitchToolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="72dp"
-            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
+            app:theme="@style/ThemeOverlay.Material3.Dark.ActionBar" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
