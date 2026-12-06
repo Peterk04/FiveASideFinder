@@ -5,7 +5,10 @@ import android.widget.CheckBox
 // Use Android's dropdown control.
 import android.widget.Spinner
 import android.os.Bundle
+import android.net.Uri
 import android.widget.Button
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
@@ -22,6 +25,9 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var longitudeInput: EditText
     // Keep the checkbox available for loading and saving.
     private lateinit var floodlightsInput: CheckBox
+    // Show the chosen photo and remember where it is stored.
+    private lateinit var imagePreview: ImageView
+    private var selectedImageUri: Uri? = null
 
     // Hold the selected pitch ID, or null when adding a new pitch.
     private var editingId: Long? = null
@@ -43,6 +49,31 @@ class AddEditActivity : AppCompatActivity() {
         surfaceInput = findViewById(R.id.surfaceInput)
         // Connect to the checkbox in the form layout.
         floodlightsInput = findViewById(R.id.floodlightsInput)
+        // Connect to the image preview in the form layout.
+        imagePreview = findViewById(R.id.imageViewAdd)
+
+        // Open the system picker and show the chosen photo.
+        val imagePicker =
+            registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+                if (uri != null) {
+                    // Keep access to the document URI for later use, when supported.
+                    try {
+                        contentResolver.takePersistableUriPermission(
+                            uri,
+                            android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        )
+                    } catch (_: SecurityException) {
+                        // Some providers may not grant persistable access.
+                    }
+
+                    selectedImageUri = uri
+                    imagePreview.setImageURI(uri)
+                    Timber.d("Picked image $uri")
+                }
+            }
+        findViewById<Button>(R.id.imagePickButton).setOnClickListener {
+            imagePicker.launch(arrayOf("image/*"))
+        }
 
         // Find the form's Save and Cancel buttons.
         val saveButton = findViewById<Button>(R.id.saveButton)
