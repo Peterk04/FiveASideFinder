@@ -7,7 +7,7 @@
     <color name="pitch_green">#FF2E7D32</color>
     <color name="pitch_green_dark">#FF1B5E20</color>
     <color name="pitch_green_light">#FFC8E6C9</color>
-    <color name="pitch_green_night">#FF81C784</color>
+    <color name="pitch_green_night">#FF43A047</color>
     <color name="pitch_green_night_container">#FF1B3A1D</color>
 
     <!-- A warm accent for secondary buttons. -->

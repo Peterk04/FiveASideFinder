@@ -39,6 +39,7 @@
     <string name="map_selected_location">Selected location</string>
     <string name="menu_add">Add</string>
     <string name="menu_map">Map</string>
+    <string name="menu_night_mode">Night mode</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="row_title">%1$d: %2$s</string>

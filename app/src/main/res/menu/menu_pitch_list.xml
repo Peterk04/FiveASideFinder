@@ -15,4 +15,10 @@
         android:icon="@android:drawable/ic_menu_mapmode"
         android:title="@string/menu_map"
         app:showAsAction="always" />
+
+    <!-- Switch between light and dark colours. -->
+    <item
+        android:id="@+id/item_night"
+        android:title="@string/menu_night_mode"
+        app:showAsAction="always" />
 </menu>

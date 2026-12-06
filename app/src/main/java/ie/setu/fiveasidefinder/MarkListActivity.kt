@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.Toolbar
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
@@ -185,6 +186,14 @@ class MarkListActivity : AppCompatActivity() {
             R.id.item_map -> {
                 Timber.d("Map tapped in the toolbar")
                 startActivity(Intent(this, MapListActivity::class.java))
+            }
+            R.id.item_night -> {
+                // Switch between night mode and day mode.
+                if (AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES) {
+                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+                } else {
+                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+                }
             }
         }
         return super.onOptionsItemSelected(item)
