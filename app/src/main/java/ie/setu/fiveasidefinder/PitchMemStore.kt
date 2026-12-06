@@ -1,11 +1,46 @@
 package ie.setu.fiveasidefinder
 
+import com.google.gson.GsonBuilder
+import com.google.gson.reflect.TypeToken
+import java.io.File
 import java.util.concurrent.atomic.AtomicLong
 
-class PitchMemStore {
+// Keep the pitches in memory and in a JSON file so they survive a restart.
+class PitchMemStore(private val file: File) {
     // val keeps the list reference and ID generator from being reassigned.
     private val pitches = ArrayList<Pitch>()
     private val lastId = AtomicLong(0L)
+
+    // Write the JSON with line breaks so the file is easy to read.
+    private val gson = GsonBuilder()
+        .setPrettyPrinting()
+        .create()
+
+    // Load any pitches saved last time when the store is made.
+    init {
+        load()
+    }
+
+    // Read the saved pitches and carry on numbering after the highest ID.
+    private fun load() {
+        if (!file.exists()) return
+
+        val type = object : TypeToken<ArrayList<Pitch>>() {}.type
+
+        val loaded: ArrayList<Pitch> =
+            gson.fromJson(file.readText(), type) ?: arrayListOf()
+
+        pitches.clear()
+        pitches.addAll(loaded)
+
+        lastId.set(pitches.maxOfOrNull { it.id } ?: 0L)
+    }
+
+    // Write every pitch to the JSON file.
+    private fun save() {
+        file.parentFile?.mkdirs()
+        file.writeText(gson.toJson(pitches))
+    }
 
     // declare the type this function returns with List<Pitch>
     fun findAll(): List<Pitch> {
@@ -16,6 +51,7 @@ class PitchMemStore {
         pitch.validate()
         pitch.id = lastId.incrementAndGet()
         pitches.add(pitch)
+        save()
     }
     // boolean tells if a pitch with this id was updated
     fun update(pitch: Pitch): Boolean {
@@ -34,6 +70,7 @@ class PitchMemStore {
             foundPitch.floodlights = pitch.floodlights
             // Save the chosen photo when an existing pitch is edited.
             foundPitch.imageUri = pitch.imageUri
+            save()
             true
         } else {
             false
@@ -46,6 +83,7 @@ class PitchMemStore {
         val foundPitch = findOne(id)
         return if (foundPitch != null) {
             pitches.remove(foundPitch)
+            save()
             true
         } else {
             false
