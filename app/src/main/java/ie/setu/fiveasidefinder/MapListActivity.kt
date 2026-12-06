@@ -1,8 +1,10 @@
 package ie.setu.fiveasidefinder
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -26,6 +28,10 @@ class MapListActivity : AppCompatActivity() {
     private lateinit var txtDescription: TextView
     private lateinit var imgPlace: ImageView
     private lateinit var txtEmpty: TextView
+    private lateinit var editButton: Button
+
+    // The pitch whose marker was tapped last, if any.
+    private var selectedPitch: Pitch? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +54,21 @@ class MapListActivity : AppCompatActivity() {
         txtDescription = findViewById(R.id.mapDescText)
         imgPlace = findViewById(R.id.mapImageView)
         txtEmpty = findViewById(R.id.mapEmptyText)
+        editButton = findViewById(R.id.mapEditButton)
+
+        // Open the form for the selected pitch.
+        editButton.setOnClickListener {
+            val pitch = selectedPitch ?: return@setOnClickListener
+            Timber.d("Editing pitch id=${pitch.id} from the map")
+            val intent = Intent(this, AddEditActivity::class.java)
+            intent.putExtra("id", pitch.id)
+            startActivity(intent)
+        }
+
+        // Go back to the screen that opened the map.
+        findViewById<Button>(R.id.mapBackButton).setOnClickListener {
+            finish()
+        }
 
         // Configure OpenStreetMap
         mapView.setTileSource(TileSourceFactory.MAPNIK)
@@ -56,11 +77,13 @@ class MapListActivity : AppCompatActivity() {
         // Show map attribution
         mapView.overlays.add(CopyrightOverlay(this))
 
-        // Load pitches
-        loadMarkers()
+        // The markers are loaded in onResume, so edits show when coming back.
     }
 
     private fun loadMarkers() {
+
+        // Clear the old markers before adding the current pitches.
+        mapView.overlays.removeAll { it is Marker }
 
         val pitches = AppData.pitches.findAll()
         Timber.d("Showing ${pitches.size} pitches on the map")
@@ -125,6 +148,9 @@ class MapListActivity : AppCompatActivity() {
 
     private fun displayPlace(pitch: Pitch) {
 
+        selectedPitch = pitch
+        editButton.isEnabled = true
+
         txtTitle.text = pitch.name
 
         txtDescription.text = pitch.description
@@ -141,6 +167,21 @@ class MapListActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         mapView.onResume()
+        loadMarkers()
+
+        // Show the latest details of the selected pitch, or clear them if it was deleted.
+        val selected = selectedPitch?.let { AppData.pitches.findOne(it.id) }
+        if (selected != null) {
+            displayPlace(selected)
+        } else {
+            selectedPitch = null
+            editButton.isEnabled = false
+            if (AppData.pitches.findAll().isNotEmpty()) {
+                txtTitle.text = "Tap a marker"
+            }
+            txtDescription.text = ""
+            imgPlace.setImageDrawable(null)
+        }
     }
 
     override fun onPause() {
