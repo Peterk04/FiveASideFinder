@@ -3,15 +3,14 @@ package ie.setu.fiveasidefinder
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import timber.log.Timber
 
 // Connect the pitch data to the row layout used by RecyclerView.
 class PitchAdapter(
     private var pitches: List<Pitch>,
-    private val onEdit: (Pitch) -> Unit,
-    private val onDelete: (Pitch) -> Unit
+    private val listener: OnPitchListener
 ) : RecyclerView.Adapter<PitchAdapter.PitchViewHolder>() {
 
     // Keep references to the views inside one pitch row.
@@ -24,12 +23,6 @@ class PitchAdapter(
 
         // Find the view that will show the coordinates.
         val coordinatesText: TextView = itemView.findViewById(R.id.coordinatesText)
-
-        // Find the button used to edit this pitch.
-        val editButton: Button = itemView.findViewById(R.id.editButton)
-
-        // Find the button used to delete this pitch.
-        val deleteButton: Button = itemView.findViewById(R.id.deleteButton)
     }
 
     // Create a new row from item_pitch.xml when RecyclerView needs one.
@@ -42,7 +35,7 @@ class PitchAdapter(
         return PitchViewHolder(view)
     }
 
-    // Put one pitch's details and button actions into a row.
+    // Put one pitch's details and the tap and hold actions into a row.
     override fun onBindViewHolder(holder: PitchViewHolder, position: Int) {
         // Get the pitch that belongs at this position.
         val pitch = pitches[position]
@@ -61,14 +54,14 @@ class PitchAdapter(
         holder.coordinatesText.text =
             "Latitude: ${pitch.latitude}, Longitude: ${pitch.longitude}"
 
-        // Send this pitch to the list screen when Edit is tapped.
-        holder.editButton.setOnClickListener {
-            onEdit(pitch)
+        // Tap the row to edit this pitch.
+        holder.itemView.setOnClickListener {
+            listener.onPitchClick(pitch)
         }
 
-        // Send this pitch to the list screen when Delete is tapped.
-        holder.deleteButton.setOnClickListener {
-            onDelete(pitch)
+        // Hold the row to delete this pitch.
+        holder.itemView.setOnLongClickListener {
+            listener.onPitchLongClick(pitch)
         }
     }
 
@@ -80,6 +73,7 @@ class PitchAdapter(
     // Replace the displayed data and ask RecyclerView to redraw its rows.
     fun updatePitches(newPitches: List<Pitch>) {
         pitches = newPitches
+        Timber.d("Showing ${newPitches.size} pitches")
         notifyDataSetChanged()
     }
 }
