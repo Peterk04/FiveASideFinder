@@ -124,6 +124,14 @@ class AddEditActivity : AppCompatActivity() {
         // Restore the saved checked or unchecked state when editing.
         floodlightsInput.isChecked = pitch.floodlights
 
+        // Show the saved photo, or the gallery icon when there is none.
+        selectedImageUri = pitch.imageUri?.let { Uri.parse(it) }
+
+        if (selectedImageUri != null) {
+            imagePreview.setImageURI(selectedImageUri)
+        } else {
+            imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
     }
 
     // Validate the fields, create or update a pitch, and close the form.
@@ -160,47 +168,63 @@ class AddEditActivity : AppCompatActivity() {
             return
         }
 
-        // An absent ID means this is a new pitch.
-        if (editingId == null) {
-            // Make a Pitch from the form values.
-            val pitch = Pitch(
-                name = name,
-                description = description,
-                latitude = latitude,
-                // Include the coordinates and chosen surface in the pitch being saved.
-                longitude = longitude,
-                // Include the surface and checkbox value when creating or updating.
-                surface = surface,
-                floodlights = floodlights
+        try {
+            // An absent ID means this is a new pitch.
+            if (editingId == null) {
+                // Make a Pitch from the form values.
+                val pitch = Pitch(
+                    name = name,
+                    description = description,
+                    latitude = latitude,
+                    // Include the coordinates and chosen surface in the pitch being saved.
+                    longitude = longitude,
+                    // Include the surface and checkbox value when creating or updating.
+                    surface = surface,
+                    floodlights = floodlights,
+                    // Keep the chosen photo, if there is one.
+                    imageUri = selectedImageUri?.toString()
+                )
 
-            )
+                // Check the values, then give the new pitch to the shared store.
+                pitch.validate()
+                AppData.pitches.create(pitch)
+                Timber.d("Created pitch id=${pitch.id}, name=${pitch.name}")
 
-            // Give the new pitch to the shared store.
-            AppData.pitches.create(pitch)
-            Timber.d("Created pitch id=${pitch.id}, name=${pitch.name}")
+                // Tell the user that the pitch was added.
+                Toast.makeText(this, "Pitch created", Toast.LENGTH_SHORT).show()
+            } else {
+                // Keep the selected ID while replacing that pitch's details.
+                val pitch = Pitch(
+                    id = editingId!!,
+                    name = name,
+                    description = description,
+                    latitude = latitude,
+                    // Include the coordinates and chosen surface in the pitch being saved.
+                    longitude = longitude,
+                    // Include the surface and checkbox value when creating or updating.
+                    surface = surface,
+                    floodlights = floodlights,
+                    // Keep the chosen photo, if there is one.
+                    imageUri = selectedImageUri?.toString()
+                )
 
-            // Tell the user that the pitch was added.
-            Toast.makeText(this, "Pitch created", Toast.LENGTH_SHORT).show()
-        } else {
-            // Keep the selected ID while replacing that pitch's details.
-            val pitch = Pitch(
-                id = editingId!!,
-                name = name,
-                description = description,
-                latitude = latitude,
-                // Include the coordinates and chosen surface in the pitch being saved.
-                longitude = longitude,
-                // Include the surface and checkbox value when creating or updating.
-                surface = surface,
-                floodlights = floodlights
-            )
+                // Check the values, then update the matching pitch in the shared store.
+                pitch.validate()
+                AppData.pitches.update(pitch)
+                Timber.d("Updated pitch id=${pitch.id}, name=${pitch.name}")
 
-            // Update the matching pitch in the shared store.
-            AppData.pitches.update(pitch)
-            Timber.d("Updated pitch id=${pitch.id}, name=${pitch.name}")
-
-            // Tell the user that the edit was saved.
-            Toast.makeText(this, "Pitch updated", Toast.LENGTH_SHORT).show()
+                // Tell the user that the edit was saved.
+                Toast.makeText(this, "Pitch updated", Toast.LENGTH_SHORT).show()
+            }
+        } catch (e: IllegalArgumentException) {
+            // Show what is wrong and keep the form open.
+            Timber.w("Pitch not saved: ${e.message}")
+            Toast.makeText(
+                this,
+                e.message ?: "Please check the entered values.",
+                Toast.LENGTH_LONG
+            ).show()
+            return
         }
 
         // Return to the menu or list that opened this form.
