@@ -13,7 +13,7 @@
             android:id="@+id/formTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add Pitch"
+            android:text="@string/title_add_pitch"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -22,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ems="10"
-            android:hint="Pitch name"
+            android:hint="@string/hint_pitch_name"
             android:inputType="text" />
 
         <EditText
@@ -30,14 +30,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ems="10"
-            android:hint="Description"
+            android:hint="@string/hint_description"
             android:inputType="text" />
 
         <!-- Explain what the dropdown selects. -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Surface" />
+            android:text="@string/label_surface" />
 
         <!-- Let the user choose one of the surfaces from strings.xml. -->
         <Spinner
@@ -51,14 +51,14 @@
             android:id="@+id/floodlightsInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Floodlights available" />
+            android:text="@string/label_floodlights" />
 
         <EditText
             android:id="@+id/latitudeInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ems="10"
-            android:hint="Latitude"
+            android:hint="@string/hint_latitude"
             android:inputType="numberDecimal|numberSigned" />
 
         <EditText
@@ -66,7 +66,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ems="10"
-            android:hint="Longitude"
+            android:hint="@string/hint_longitude"
             android:inputType="numberDecimal|numberSigned" />
 
         <!-- Open the map to choose the pitch's location. -->
@@ -74,14 +74,14 @@
             android:id="@+id/buttonLoc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Set location" />
+            android:text="@string/button_set_location" />
 
         <!-- Let the user pick a photo of the pitch. -->
         <Button
             android:id="@+id/imagePickButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Choose image" />
+            android:text="@string/button_choose_image" />
 
         <!-- Preview the chosen photo. -->
         <ImageView
@@ -89,7 +89,7 @@
             android:layout_width="match_parent"
             android:layout_height="180dp"
             android:adjustViewBounds="true"
-            android:contentDescription="Pitch image"
+            android:contentDescription="@string/pitch_image"
             android:scaleType="centerCrop"
             android:src="@android:drawable/ic_menu_gallery" />
 
@@ -97,12 +97,12 @@
             android:id="@+id/saveButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Save" />
+            android:text="@string/button_save" />
 
         <Button
             android:id="@+id/cancelButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Cancel" />
+            android:text="@string/button_cancel" />
     </LinearLayout>
 </ScrollView>

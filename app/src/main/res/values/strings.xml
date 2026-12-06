@@ -1,6 +1,30 @@
 <resources>
     <string name="app_name">FiveASideFinder</string>
 
+    <!-- Text shown in the layouts. -->
+    <string name="map_empty">No pitches yet. Add one first.</string>
+    <string name="pitch_image">Pitch image</string>
+    <string name="map_tap_marker">Tap a marker</string>
+    <string name="button_edit_pitch">Edit pitch</string>
+    <string name="button_back">Back</string>
+    <string name="title_pitches">Pitches</string>
+    <string name="button_view_pitches">View Pitches</string>
+    <string name="title_add_pitch">Add Pitch</string>
+    <string name="button_map">Map</string>
+    <string name="button_use_location">Use This Location</string>
+    <string name="hint_pitch_name">Pitch name</string>
+    <string name="hint_description">Description</string>
+    <string name="label_surface">Surface</string>
+    <string name="label_floodlights">Floodlights available</string>
+    <string name="hint_latitude">Latitude</string>
+    <string name="hint_longitude">Longitude</string>
+    <string name="button_set_location">Set location</string>
+    <string name="button_choose_image">Choose image</string>
+    <string name="button_save">Save</string>
+    <string name="button_cancel">Cancel</string>
+    <string name="hint_search_pitches">Search pitches</string>
+    <string name="button_back_to_menu">Back to menu</string>
+
     <!-- Keep the dropdown choices together in one list. -->
     <string-array name="pitch_surfaces">
         <item>Astro turf</item>
