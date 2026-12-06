@@ -18,6 +18,9 @@ import timber.log.Timber
 
 class AddEditActivity : AppCompatActivity() {
 
+    // The Application object that holds the shared pitch store.
+    private lateinit var app: MainApp
+
     // Keep the dropdown available when loading and saving pitches.
     private lateinit var surfaceInput: Spinner
     private lateinit var nameInput: EditText
@@ -37,6 +40,7 @@ class AddEditActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Run the normal Activity setup.
         super.onCreate(savedInstanceState)
+        app = application as MainApp
 
         // Show the form made in the visual Layout Editor.
         setContentView(R.layout.activity_add_edit)
@@ -137,7 +141,7 @@ class AddEditActivity : AppCompatActivity() {
     // Find the selected pitch and copy its details into the form.
     private fun loadExistingPitch(id: Long) {
         // Look up the pitch that the list screen selected.
-        val pitch = AppData.pitches.findOne(id)
+        val pitch = app.pitches.findOne(id)
 
         // Close the form if that pitch no longer exists.
         if (pitch == null) {
@@ -222,7 +226,7 @@ class AddEditActivity : AppCompatActivity() {
 
                 // Check the values, then give the new pitch to the shared store.
                 pitch.validate()
-                AppData.pitches.create(pitch)
+                app.pitches.create(pitch)
                 Timber.d("Created pitch id=${pitch.id}, name=${pitch.name}")
 
                 // Tell the user that the pitch was added.
@@ -245,7 +249,7 @@ class AddEditActivity : AppCompatActivity() {
 
                 // Check the values, then update the matching pitch in the shared store.
                 pitch.validate()
-                AppData.pitches.update(pitch)
+                app.pitches.update(pitch)
                 Timber.d("Updated pitch id=${pitch.id}, name=${pitch.name}")
 
                 // Tell the user that the edit was saved.

@@ -17,13 +17,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        // Start Timber once so the other screens can log to Logcat.
-        if (Timber.treeCount == 0) {
-            Timber.plant(Timber.DebugTree())
-        }
-
-        // Load the saved pitches before any screen uses them.
-        AppData.initialize(this)
+        Timber.d("Showing the main menu")
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())

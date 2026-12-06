@@ -22,6 +22,9 @@ import timber.log.Timber
 
 // Show every pitch on one map, with the selected pitch's details underneath.
 class MapListActivity : AppCompatActivity() {
+
+    // The Application object that holds the shared pitch store.
+    private lateinit var app: MainApp
     private lateinit var mapView: MapView
 
     private lateinit var txtTitle: TextView
@@ -35,6 +38,7 @@ class MapListActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        app = application as MainApp
         enableEdgeToEdge()
 
         // osmdroid needs a user agent before it downloads tiles.
@@ -85,7 +89,7 @@ class MapListActivity : AppCompatActivity() {
         // Clear the old markers before adding the current pitches.
         mapView.overlays.removeAll { it is Marker }
 
-        val pitches = AppData.pitches.findAll()
+        val pitches = app.pitches.findAll()
         Timber.d("Showing ${pitches.size} pitches on the map")
 
         // Show a message instead of an empty map when there are no pitches.
@@ -170,13 +174,13 @@ class MapListActivity : AppCompatActivity() {
         loadMarkers()
 
         // Show the latest details of the selected pitch, or clear them if it was deleted.
-        val selected = selectedPitch?.let { AppData.pitches.findOne(it.id) }
+        val selected = selectedPitch?.let { app.pitches.findOne(it.id) }
         if (selected != null) {
             displayPlace(selected)
         } else {
             selectedPitch = null
             editButton.isEnabled = false
-            if (AppData.pitches.findAll().isNotEmpty()) {
+            if (app.pitches.findAll().isNotEmpty()) {
                 txtTitle.text = "Tap a marker"
             }
             txtDescription.text = ""

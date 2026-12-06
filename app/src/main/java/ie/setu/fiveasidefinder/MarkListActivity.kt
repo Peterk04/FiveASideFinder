@@ -16,6 +16,9 @@ import timber.log.Timber
 
 class MarkListActivity : AppCompatActivity() {
 
+    // The Application object that holds the shared pitch store.
+    private lateinit var app: MainApp
+
     // Keep the list and its adapter available to the other functions.
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: PitchAdapter
@@ -26,6 +29,7 @@ class MarkListActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Perform the normal Activity setup.
         super.onCreate(savedInstanceState)
+        app = application as MainApp
 
         // Let the app draw behind the system bars.
         enableEdgeToEdge()
@@ -50,7 +54,7 @@ class MarkListActivity : AppCompatActivity() {
 
         // Give the adapter the pitches and a listener for taps and long presses.
         adapter = PitchAdapter(
-            pitches = AppData.pitches.findAll(),
+            pitches = app.pitches.findAll(),
             listener = object : OnPitchListener {
 
                 // Tap a row to edit that pitch.
@@ -105,7 +109,7 @@ class MarkListActivity : AppCompatActivity() {
         val query = searchInput.query.toString().trim()
 
         // Keep pitches whose name or description contains the text.
-        val matches = AppData.pitches.findAll().filter { pitch ->
+        val matches = app.pitches.findAll().filter { pitch ->
             pitch.name.contains(query, ignoreCase = true) ||
                     pitch.description.contains(query, ignoreCase = true)
         }
@@ -147,7 +151,7 @@ class MarkListActivity : AppCompatActivity() {
             .setMessage("Delete this pitch?")
             .setPositiveButton("Delete") { _, _ ->
                 // Delete the pitch with this ID from the shared store.
-                AppData.pitches.delete(pitch.id)
+                app.pitches.delete(pitch.id)
                 Timber.d("Deleted pitch id=${pitch.id}")
 
                 // Refresh the list while keeping the current search applied.
