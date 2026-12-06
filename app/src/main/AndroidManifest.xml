@@ -43,6 +43,16 @@
             android:name=".MarkListActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Google Maps key, kept in res/values/keys.xml (not in Git). -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="@string/google_maps_key" />
+
+        <activity
+            android:name=".GoogleMapActivity"
+            android:exported="false"
+            android:label="@string/title_activity_google_map"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

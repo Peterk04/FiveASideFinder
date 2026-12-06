@@ -31,6 +31,9 @@ render.experimental.xml
 # Google Services (e.g. APIs or Firebase)
 google-services.json
 
+# Google Maps API key
+app/src/main/res/values/keys.xml
+
 # Android Profiling
 *.hprof
 

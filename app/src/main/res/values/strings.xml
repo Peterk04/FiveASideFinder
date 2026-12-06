@@ -53,5 +53,6 @@
         <item>Hard court</item>
         <item>Futsal court</item>
     </string-array>
+    <string name="title_activity_google_map">GoogleMapActivity</string>
 
 </resources>
