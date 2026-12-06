@@ -107,6 +107,18 @@ class PitchMemStore(private val file: File) {
             .set(pitch)
     }
 
+    // Load the pitches back from Firestore, for when the phone has none saved yet.
+    fun loadFromCloud() {
+        FirebaseFirestore.getInstance().collection("pitches")
+            .get()
+            .addOnSuccessListener { result ->
+                pitches.clear()
+                pitches.addAll(result.toObjects(Pitch::class.java))
+                lastId.set(pitches.maxOfOrNull { it.id } ?: 0L)
+                save()
+            }
+    }
+
     // Remove a deleted pitch from the Firestore "pitches" collection.
     private fun deleteFromCloud(id: Long) {
         FirebaseFirestore.getInstance().collection("pitches")

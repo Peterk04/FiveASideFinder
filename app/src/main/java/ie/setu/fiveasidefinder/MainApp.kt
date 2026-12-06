@@ -17,6 +17,11 @@ class MainApp : Application() {
 
         // Load the saved pitches from a JSON file in the app's private storage.
         pitches = PitchMemStore(File(filesDir, "pitches.json"))
+
+        // On a new install there are no saved pitches yet, so fetch them from Firestore.
+        if (pitches.findAll().isEmpty()) {
+            pitches.loadFromCloud()
+        }
         Timber.i("FiveASideFinder started with ${pitches.findAll().size} pitches")
     }
 }
