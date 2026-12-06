@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.appcompat.app.AlertDialog
 import timber.log.Timber
 
 class MarkListActivity : AppCompatActivity() {
@@ -139,13 +140,20 @@ class MarkListActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    // Remove the selected pitch and refresh the visible list.
+    // Ask first, then remove the selected pitch and refresh the visible list.
     private fun deletePitch(pitch: Pitch) {
-        // Delete the pitch with this ID from the shared store.
-        AppData.pitches.delete(pitch.id)
+        AlertDialog.Builder(this)
+            .setTitle("Delete pitch")
+            .setMessage("Delete this pitch?")
+            .setPositiveButton("Delete") { _, _ ->
+                // Delete the pitch with this ID from the shared store.
+                AppData.pitches.delete(pitch.id)
+                Timber.d("Deleted pitch id=${pitch.id}")
 
-        // Ask the adapter to show the store's latest contents.
-        // Refresh the list while keeping the current search applied.
-        refreshPitches()
+                // Refresh the list while keeping the current search applied.
+                refreshPitches()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 }
