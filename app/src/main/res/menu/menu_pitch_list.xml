@@ -5,20 +5,21 @@
     <!-- Open the form to add a pitch. -->
     <item
         android:id="@+id/item_add"
-        android:icon="@android:drawable/ic_menu_add"
+        android:icon="@drawable/add"
         android:title="@string/menu_add"
         app:showAsAction="always" />
 
     <!-- Open the map of all pitches. -->
     <item
         android:id="@+id/item_map"
-        android:icon="@android:drawable/ic_menu_mapmode"
+        android:icon="@drawable/map"
         android:title="@string/menu_map"
         app:showAsAction="always" />
 
     <!-- Switch between light and dark colours. -->
     <item
         android:id="@+id/item_night"
+        android:icon="@drawable/dark"
         android:title="@string/menu_night_mode"
         app:showAsAction="always" />
 </menu>
