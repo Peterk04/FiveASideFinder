@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -19,6 +20,11 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
+        // Use the layout's toolbar as the app bar and show the app name.
+        val toolbar = findViewById<Toolbar>(R.id.toolbarMain)
+        toolbar.title = getString(R.string.app_name)
+        setSupportActionBar(toolbar)
 
         Timber.d("Showing the main menu")
 
