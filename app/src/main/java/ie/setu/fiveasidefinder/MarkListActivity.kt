@@ -4,6 +4,9 @@ package ie.setu.fiveasidefinder
 import androidx.appcompat.widget.SearchView
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import androidx.appcompat.widget.Toolbar
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -36,6 +39,11 @@ class MarkListActivity : AppCompatActivity() {
 
         // Show the list screen designed in XML.
         setContentView(R.layout.activity_mark_list)
+
+        // Use the layout's toolbar as the app bar and set its title.
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
+        toolbar.title = getString(R.string.title_pitches)
+        setSupportActionBar(toolbar)
 
         // Add padding so the system bars do not cover the screen.
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
@@ -159,5 +167,26 @@ class MarkListActivity : AppCompatActivity() {
             }
             .setNegativeButton(R.string.button_cancel, null)
             .show()
+    }
+
+    // Load the menu resource and show its items on the toolbar.
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_pitch_list, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    // Open the screen that matches the tapped menu item.
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.item_add -> {
+                Timber.d("Add tapped in the toolbar")
+                startActivity(Intent(this, AddEditActivity::class.java))
+            }
+            R.id.item_map -> {
+                Timber.d("Map tapped in the toolbar")
+                startActivity(Intent(this, MapListActivity::class.java))
+            }
+        }
+        return super.onOptionsItemSelected(item)
     }
 }

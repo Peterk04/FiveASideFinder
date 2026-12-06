@@ -6,12 +6,14 @@ import android.widget.CheckBox
 import android.widget.Spinner
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import androidx.appcompat.widget.Toolbar
 import android.net.Uri
 import android.widget.Button
 import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import android.widget.EditText
-import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import timber.log.Timber
@@ -44,6 +46,11 @@ class AddEditActivity : AppCompatActivity() {
 
         // Show the form made in the visual Layout Editor.
         setContentView(R.layout.activity_add_edit)
+
+        // Use the layout's toolbar as the app bar, titled for adding a pitch.
+        val toolbar = findViewById<Toolbar>(R.id.toolbarAdd)
+        toolbar.title = getString(R.string.title_add_pitch)
+        setSupportActionBar(toolbar)
 
         // Connect each Kotlin property to its EditText in the XML.
         nameInput = findViewById(R.id.nameInput)
@@ -123,7 +130,7 @@ class AddEditActivity : AppCompatActivity() {
 
         // When editing, change the heading and fill the fields.
         if (editingId != null) {
-            findViewById<TextView>(R.id.formTitle).text = getString(R.string.title_edit_pitch)
+            toolbar.title = getString(R.string.title_edit_pitch)
             loadExistingPitch(editingId!!)
         }
 
@@ -268,5 +275,22 @@ class AddEditActivity : AppCompatActivity() {
 
         // Return to the menu or list that opened this form.
         finish()
+    }
+
+    // Load the menu resource with the Cancel item.
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_pitch, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    // Close the form without saving when Cancel is tapped.
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.item_cancel -> {
+                Timber.d("Cancel tapped in the toolbar")
+                finish()
+            }
+        }
+        return super.onOptionsItemSelected(item)
     }
 }
