@@ -1,8 +1,10 @@
 package ie.setu.fiveasidefinder
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import timber.log.Timber
@@ -23,6 +25,9 @@ class PitchAdapter(
 
         // Find the view that will show the coordinates.
         val coordinatesText: TextView = itemView.findViewById(R.id.coordinatesText)
+
+        // Find the view that will show the pitch's photo.
+        val markImage: ImageView = itemView.findViewById(R.id.markImage)
     }
 
     // Create a new row from item_pitch.xml when RecyclerView needs one.
@@ -53,6 +58,17 @@ class PitchAdapter(
         // Show the pitch's latitude and longitude.
         holder.coordinatesText.text =
             "Latitude: ${pitch.latitude}, Longitude: ${pitch.longitude}"
+
+        // Show this pitch's photo, or the gallery icon when there is none.
+        val imageUri = pitch.imageUri?.let { Uri.parse(it) }
+
+        if (imageUri != null) {
+            holder.markImage.setImageURI(imageUri)
+        } else {
+            holder.markImage.setImageResource(
+                android.R.drawable.ic_menu_gallery
+            )
+        }
 
         // Tap the row to edit this pitch.
         holder.itemView.setOnClickListener {

@@ -11,5 +11,22 @@ data class Pitch(
     // Store the selected surface; existing pitches use this default.
     var surface: String = "Astro turf",
     //add option for floodlights
-    var floodlights: Boolean = false
-)
+    var floodlights: Boolean = false,
+    // Keep the chosen photo's URI, or null when there is no photo.
+    var imageUri: String? = null
+) {
+    // Check the values before the store saves them.
+    fun validate() {
+        require(name.isNotBlank()) {
+            "Name must not be empty."
+        }
+
+        require(latitude.isFinite() && latitude in -90.0..90.0) {
+            "Latitude must be between -90 and 90."
+        }
+
+        require(longitude.isFinite() && longitude in -180.0..180.0) {
+            "Longitude must be between -180 and 180."
+        }
+    }
+}

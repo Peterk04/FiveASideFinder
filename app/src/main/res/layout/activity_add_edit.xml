@@ -59,7 +59,7 @@
             android:layout_height="wrap_content"
             android:ems="10"
             android:hint="Latitude"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal|numberSigned" />
 
         <EditText
             android:id="@+id/longitudeInput"
@@ -67,7 +67,24 @@
             android:layout_height="wrap_content"
             android:ems="10"
             android:hint="Longitude"
-            android:inputType="numberDecimal" />
+            android:inputType="numberDecimal|numberSigned" />
+
+        <!-- Let the user pick a photo of the pitch. -->
+        <Button
+            android:id="@+id/imagePickButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Choose image" />
+
+        <!-- Preview the chosen photo. -->
+        <ImageView
+            android:id="@+id/imageViewAdd"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="Pitch image"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_gallery" />
 
         <Button
             android:id="@+id/saveButton"

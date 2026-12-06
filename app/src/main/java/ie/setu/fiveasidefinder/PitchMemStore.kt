@@ -13,11 +13,14 @@ class PitchMemStore {
     }
     // declare a param and give it an id before storing it
     fun create(pitch: Pitch) {
+        pitch.validate()
         pitch.id = lastId.incrementAndGet()
         pitches.add(pitch)
     }
     // boolean tells if a pitch with this id was updated
     fun update(pitch: Pitch): Boolean {
+        pitch.validate()
+
         // Find the pitch stored in mem by ID and then change its details.
         val foundPitch = findOne(pitch.id)
         return if (foundPitch != null) {
@@ -29,6 +32,8 @@ class PitchMemStore {
             foundPitch.surface = pitch.surface
             // Save changes made to the floodlights checkbox.
             foundPitch.floodlights = pitch.floodlights
+            // Save the chosen photo when an existing pitch is edited.
+            foundPitch.imageUri = pitch.imageUri
             true
         } else {
             false
