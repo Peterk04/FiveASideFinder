@@ -52,5 +52,10 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.mapButton).setOnClickListener {
             startActivity(Intent(this, MapListActivity::class.java))
         }
+
+        // Open the Google map of all pitches when Google Map is tapped.
+        findViewById<Button>(R.id.googleMapButton).setOnClickListener {
+            startActivity(Intent(this, GoogleMapActivity::class.java))
+        }
     }
 }

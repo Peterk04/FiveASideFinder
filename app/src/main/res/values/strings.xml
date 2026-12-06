@@ -11,6 +11,7 @@
     <string name="button_view_pitches">View Pitches</string>
     <string name="title_add_pitch">Add Pitch</string>
     <string name="button_map">Map</string>
+    <string name="button_google_map">Google Map</string>
     <string name="button_use_location">Use This Location</string>
     <string name="hint_pitch_name">Pitch name</string>
     <string name="hint_description">Description</string>
@@ -53,5 +54,6 @@
         <item>Hard court</item>
         <item>Futsal court</item>
     </string-array>
+    <string name="title_activity_google_map">GoogleMapActivity</string>
 
 </resources>
