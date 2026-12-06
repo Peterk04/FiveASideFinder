@@ -147,9 +147,9 @@ class MarkListActivity : AppCompatActivity() {
     // Ask first, then remove the selected pitch and refresh the visible list.
     private fun deletePitch(pitch: Pitch) {
         AlertDialog.Builder(this)
-            .setTitle("Delete pitch")
-            .setMessage("Delete this pitch?")
-            .setPositiveButton("Delete") { _, _ ->
+            .setTitle(R.string.dialog_delete_title)
+            .setMessage(R.string.dialog_delete_message)
+            .setPositiveButton(R.string.button_delete) { _, _ ->
                 // Delete the pitch with this ID from the shared store.
                 app.pitches.delete(pitch.id)
                 Timber.d("Deleted pitch id=${pitch.id}")
@@ -157,7 +157,7 @@ class MarkListActivity : AppCompatActivity() {
                 // Refresh the list while keeping the current search applied.
                 refreshPitches()
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.button_cancel, null)
             .show()
     }
 }

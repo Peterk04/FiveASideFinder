@@ -45,19 +45,22 @@ class PitchAdapter(
         // Get the pitch that belongs at this position.
         val pitch = pitches[position]
 
+        // Read the text templates from strings.xml.
+        val context = holder.itemView.context
+
         // Show the pitch's ID and name.
-        holder.titleText.text = "${pitch.id}: ${pitch.name}"
+        holder.titleText.text = context.getString(R.string.row_title, pitch.id, pitch.name)
 
         // Turn the Boolean into a readable answer.
-        val lights = if (pitch.floodlights) "Yes" else "No"
+        val lights = context.getString(if (pitch.floodlights) R.string.yes else R.string.no)
 
         // Show the details using the existing TextView.
         holder.descriptionText.text =
-            "${pitch.description}\nSurface: ${pitch.surface}\nFloodlights: $lights"
+            context.getString(R.string.row_details, pitch.description, pitch.surface, lights)
 
         // Show the pitch's latitude and longitude.
         holder.coordinatesText.text =
-            "Latitude: ${pitch.latitude}, Longitude: ${pitch.longitude}"
+            context.getString(R.string.row_coordinates, pitch.latitude, pitch.longitude)
 
         // Show this pitch's photo, or the gallery icon when there is none.
         val imageUri = pitch.imageUri?.let { Uri.parse(it) }

@@ -181,7 +181,7 @@ class MapListActivity : AppCompatActivity() {
             selectedPitch = null
             editButton.isEnabled = false
             if (app.pitches.findAll().isNotEmpty()) {
-                txtTitle.text = "Tap a marker"
+                txtTitle.text = getString(R.string.map_tap_marker)
             }
             txtDescription.text = ""
             imgPlace.setImageDrawable(null)

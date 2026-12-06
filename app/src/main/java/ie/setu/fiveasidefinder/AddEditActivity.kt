@@ -123,7 +123,7 @@ class AddEditActivity : AppCompatActivity() {
 
         // When editing, change the heading and fill the fields.
         if (editingId != null) {
-            findViewById<TextView>(R.id.formTitle).text = "Edit Pitch"
+            findViewById<TextView>(R.id.formTitle).text = getString(R.string.title_edit_pitch)
             loadExistingPitch(editingId!!)
         }
 
@@ -146,7 +146,7 @@ class AddEditActivity : AppCompatActivity() {
         // Close the form if that pitch no longer exists.
         if (pitch == null) {
             Timber.w("Pitch id=$id not found")
-            Toast.makeText(this, "Pitch not found", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_pitch_not_found, Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -185,7 +185,7 @@ class AddEditActivity : AppCompatActivity() {
 
         // Stop and show an error if the pitch has no name.
         if (name.isEmpty()) {
-            nameInput.error = "Pitch name is required"
+            nameInput.error = getString(R.string.error_name_required)
             return
         }
 
@@ -194,7 +194,7 @@ class AddEditActivity : AppCompatActivity() {
 
         // Stop and show an error if the latitude is not a number.
         if (latitude == null) {
-            latitudeInput.error = "Enter a valid number"
+            latitudeInput.error = getString(R.string.error_valid_number)
             return
         }
 
@@ -203,7 +203,7 @@ class AddEditActivity : AppCompatActivity() {
 
         // Stop and show an error if the longitude is not a number.
         if (longitude == null) {
-            longitudeInput.error = "Enter a valid number"
+            longitudeInput.error = getString(R.string.error_valid_number)
             return
         }
 
@@ -230,7 +230,7 @@ class AddEditActivity : AppCompatActivity() {
                 Timber.d("Created pitch id=${pitch.id}, name=${pitch.name}")
 
                 // Tell the user that the pitch was added.
-                Toast.makeText(this, "Pitch created", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.toast_pitch_created, Toast.LENGTH_SHORT).show()
             } else {
                 // Keep the selected ID while replacing that pitch's details.
                 val pitch = Pitch(
@@ -253,14 +253,14 @@ class AddEditActivity : AppCompatActivity() {
                 Timber.d("Updated pitch id=${pitch.id}, name=${pitch.name}")
 
                 // Tell the user that the edit was saved.
-                Toast.makeText(this, "Pitch updated", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.toast_pitch_updated, Toast.LENGTH_SHORT).show()
             }
         } catch (e: IllegalArgumentException) {
             // Show what is wrong and keep the form open.
             Timber.w("Pitch not saved: ${e.message}")
             Toast.makeText(
                 this,
-                e.message ?: "Please check the entered values.",
+                e.message ?: getString(R.string.error_check_values),
                 Toast.LENGTH_LONG
             ).show()
             return

@@ -25,6 +25,24 @@
     <string name="hint_search_pitches">Search pitches</string>
     <string name="button_back_to_menu">Back to menu</string>
 
+    <!-- Text set from the Kotlin code. -->
+    <string name="title_edit_pitch">Edit Pitch</string>
+    <string name="toast_pitch_not_found">Pitch not found</string>
+    <string name="toast_pitch_created">Pitch created</string>
+    <string name="toast_pitch_updated">Pitch updated</string>
+    <string name="error_name_required">Pitch name is required</string>
+    <string name="error_valid_number">Enter a valid number</string>
+    <string name="error_check_values">Please check the entered values.</string>
+    <string name="dialog_delete_title">Delete pitch</string>
+    <string name="dialog_delete_message">Delete this pitch?</string>
+    <string name="button_delete">Delete</string>
+    <string name="map_selected_location">Selected location</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="row_title">%1$d: %2$s</string>
+    <string name="row_details">%1$s\nSurface: %2$s\nFloodlights: %3$s</string>
+    <string name="row_coordinates">Latitude: %1$s, Longitude: %2$s</string>
+
     <!-- Keep the dropdown choices together in one list. -->
     <string-array name="pitch_surfaces">
         <item>Astro turf</item>

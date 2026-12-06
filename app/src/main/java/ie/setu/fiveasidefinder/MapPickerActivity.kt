@@ -89,7 +89,7 @@ class MapPickerActivity : AppCompatActivity() {
         }
 
         marker?.position = point
-        marker?.title = pitchName.ifBlank { "Selected location" }
+        marker?.title = pitchName.ifBlank { getString(R.string.map_selected_location) }
         map.invalidate()
     }
 
