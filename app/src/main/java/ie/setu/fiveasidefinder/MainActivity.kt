@@ -44,5 +44,10 @@ class MainActivity : AppCompatActivity() {
         addPitchButton.setOnClickListener {
             startActivity(Intent(this, AddEditActivity::class.java))
         }
+
+        // Open the map of all pitches when Map is tapped.
+        findViewById<Button>(R.id.mapButton).setOnClickListener {
+            startActivity(Intent(this, MapListActivity::class.java))
+        }
     }
 }
