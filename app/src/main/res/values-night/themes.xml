@@ -7,5 +7,6 @@
         <item name="colorOnPrimaryContainer">@color/pitch_green_light</item>
         <item name="colorSecondary">@color/pitch_orange_night</item>
         <item name="colorOnSecondary">@color/black</item>
+        <item name="android:windowAnimationStyle">@style/FadeTransitions</item>
     </style>
 </resources>
