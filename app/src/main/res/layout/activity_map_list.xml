@@ -12,7 +12,7 @@
         android:id="@+id/mapList"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/mapImageView"
+        app:layout_constraintBottom_toTopOf="@+id/detailsCard"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -30,48 +30,54 @@
         app:layout_constraintStart_toStartOf="@+id/mapList"
         app:layout_constraintTop_toTopOf="@+id/mapList" />
 
-    <!-- Show the selected pitch's photo. -->
-    <ImageView
-        android:id="@+id/mapImageView"
-        android:layout_width="0dp"
-        android:layout_height="140dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="16dp"
-        android:contentDescription="@string/pitch_image"
-        android:scaleType="centerCrop"
-        app:layout_constraintBottom_toTopOf="@+id/mapTitleText"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <!-- Show the selected pitch's name. -->
-    <TextView
-        android:id="@+id/mapTitleText"
+    <!-- Group the selected pitch's details in a card, as in the lecture's map screen. -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/detailsCard"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
-        android:layout_marginEnd="16dp"
-        android:text="@string/map_tap_marker"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/mapDescText"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <!-- Show the selected pitch's description. -->
-    <TextView
-        android:id="@+id/mapDescText"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="4dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"
-        android:textSize="16sp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
         app:layout_constraintBottom_toTopOf="@+id/mapEditButton"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Show the selected pitch's photo. -->
+            <ImageView
+                android:id="@+id/mapImageView"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:contentDescription="@string/pitch_image"
+                android:scaleType="centerCrop" />
+
+            <!-- Show the selected pitch's name. -->
+            <TextView
+                android:id="@+id/mapTitleText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/map_tap_marker"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- Show the selected pitch's description. -->
+            <TextView
+                android:id="@+id/mapDescText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Edit the pitch picked on the map. -->
     <Button
