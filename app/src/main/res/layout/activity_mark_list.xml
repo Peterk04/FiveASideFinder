@@ -18,7 +18,7 @@
             android:id="@+id/pitchesTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Pitches"
+            android:text="@string/title_pitches"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -27,7 +27,7 @@
             android:id="@+id/pitchSearch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:queryHint="Search pitches" />
+            app:queryHint="@string/hint_search_pitches" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/pitchesRecyclerView"
@@ -39,6 +39,6 @@
             android:id="@+id/returnButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Back to menu" />
+            android:text="@string/button_back_to_menu" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

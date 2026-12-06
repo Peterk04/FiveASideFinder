@@ -19,7 +19,7 @@
             android:id="@+id/mainTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Pitches"
+            android:text="@string/title_pitches"
             android:textSize="32sp"
             android:textStyle="bold" />
 
@@ -28,14 +28,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="View Pitches" />
+            android:text="@string/button_view_pitches" />
 
         <Button
             android:id="@+id/addMarkButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Add Pitch" />
+            android:text="@string/title_add_pitch" />
 
         <!-- Open the map showing every pitch. -->
         <Button
@@ -43,6 +43,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Map" />
+            android:text="@string/button_map" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

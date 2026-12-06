@@ -16,6 +16,9 @@ import timber.log.Timber
 
 // Show an OSM map so the user can tap where the pitch is.
 class MapPickerActivity : AppCompatActivity() {
+
+    // The Application object that holds the shared pitch store.
+    private lateinit var app: MainApp
     private lateinit var map: MapView
     private var selectedPoint: GeoPoint? = null
     private var marker: Marker? = null
@@ -25,6 +28,7 @@ class MapPickerActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        app = application as MainApp
 
         // osmdroid needs a user agent before it downloads tiles.
         Configuration.getInstance().userAgentValue = packageName
@@ -85,7 +89,7 @@ class MapPickerActivity : AppCompatActivity() {
         }
 
         marker?.position = point
-        marker?.title = pitchName.ifBlank { "Selected location" }
+        marker?.title = pitchName.ifBlank { getString(R.string.map_selected_location) }
         map.invalidate()
     }
 
@@ -102,7 +106,7 @@ class MapPickerActivity : AppCompatActivity() {
     // Show the pitches that are already saved.
     private fun showExistingMarkers() {
         // Leave out the pitch being edited, since the selected marker shows it.
-        val pitches = AppData.pitches.findAll().filter { it.id != pitchId }
+        val pitches = app.pitches.findAll().filter { it.id != pitchId }
 
         pitches.forEach { pitch ->
             val point = GeoPoint(
