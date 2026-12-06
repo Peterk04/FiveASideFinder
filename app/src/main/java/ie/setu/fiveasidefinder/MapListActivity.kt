@@ -2,6 +2,7 @@ package ie.setu.fiveasidefinder
 
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -10,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.CopyrightOverlay
@@ -23,6 +25,7 @@ class MapListActivity : AppCompatActivity() {
     private lateinit var txtTitle: TextView
     private lateinit var txtDescription: TextView
     private lateinit var imgPlace: ImageView
+    private lateinit var txtEmpty: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,6 +47,7 @@ class MapListActivity : AppCompatActivity() {
         txtTitle = findViewById(R.id.mapTitleText)
         txtDescription = findViewById(R.id.mapDescText)
         imgPlace = findViewById(R.id.mapImageView)
+        txtEmpty = findViewById(R.id.mapEmptyText)
 
         // Configure OpenStreetMap
         mapView.setTileSource(TileSourceFactory.MAPNIK)
@@ -60,6 +64,16 @@ class MapListActivity : AppCompatActivity() {
 
         val pitches = AppData.pitches.findAll()
         Timber.d("Showing ${pitches.size} pitches on the map")
+
+        // Show a message instead of an empty map when there are no pitches.
+        if (pitches.isEmpty()) {
+            txtEmpty.visibility = View.VISIBLE
+            txtTitle.text = ""
+            mapView.controller.setZoom(12.0)
+            mapView.controller.setCenter(GeoPoint(52.245954, -7.139539))
+            return
+        }
+        txtEmpty.visibility = View.GONE
 
         pitches.forEach { pitch ->
 
@@ -91,14 +105,19 @@ class MapListActivity : AppCompatActivity() {
             mapView.overlays.add(marker)
         }
 
-        // Centre map on first pitch
-        pitches.firstOrNull()?.let { first ->
-
-            mapView.controller.setZoom(12.0)
-
-            mapView.controller.setCenter(
-                GeoPoint(first.latitude, first.longitude)
+        // Zoom so every pitch fits on the screen.
+        if (pitches.size == 1) {
+            val only = pitches.first()
+            mapView.controller.setZoom(15.0)
+            mapView.controller.setCenter(GeoPoint(only.latitude, only.longitude))
+        } else {
+            val box = BoundingBox.fromGeoPoints(
+                pitches.map { GeoPoint(it.latitude, it.longitude) }
             )
+            // Wait until the map has its size before fitting the markers.
+            mapView.post {
+                mapView.zoomToBoundingBox(box, false, 100)
+            }
         }
 
         mapView.invalidate()

@@ -17,6 +17,19 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Tell the user when there are no pitches to show. -->
+    <TextView
+        android:id="@+id/mapEmptyText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No pitches yet. Add one first."
+        android:textSize="18sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/mapList"
+        app:layout_constraintEnd_toEndOf="@+id/mapList"
+        app:layout_constraintStart_toStartOf="@+id/mapList"
+        app:layout_constraintTop_toTopOf="@+id/mapList" />
+
     <!-- Show the selected pitch's photo. -->
     <ImageView
         android:id="@+id/mapImageView"
