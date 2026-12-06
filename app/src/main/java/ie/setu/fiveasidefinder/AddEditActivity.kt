@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import timber.log.Timber
 
 class AddEditActivity : AppCompatActivity() {
 
@@ -74,6 +75,7 @@ class AddEditActivity : AppCompatActivity() {
 
         // Close the form if that pitch no longer exists.
         if (pitch == null) {
+            Timber.w("Pitch id=$id not found")
             Toast.makeText(this, "Pitch not found", Toast.LENGTH_SHORT).show()
             finish()
             return
@@ -144,6 +146,7 @@ class AddEditActivity : AppCompatActivity() {
 
             // Give the new pitch to the shared store.
             AppData.pitches.create(pitch)
+            Timber.d("Created pitch id=${pitch.id}, name=${pitch.name}")
 
             // Tell the user that the pitch was added.
             Toast.makeText(this, "Pitch created", Toast.LENGTH_SHORT).show()
@@ -163,6 +166,7 @@ class AddEditActivity : AppCompatActivity() {
 
             // Update the matching pitch in the shared store.
             AppData.pitches.update(pitch)
+            Timber.d("Updated pitch id=${pitch.id}, name=${pitch.name}")
 
             // Tell the user that the edit was saved.
             Toast.makeText(this, "Pitch updated", Toast.LENGTH_SHORT).show()

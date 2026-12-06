@@ -11,6 +11,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.appcompat.app.AlertDialog
+import timber.log.Timber
 
 class MarkListActivity : AppCompatActivity() {
 
@@ -46,11 +48,22 @@ class MarkListActivity : AppCompatActivity() {
         // Find the RecyclerView in the list layout.
         recyclerView = findViewById(R.id.pitchesRecyclerView)
 
-        // Give the adapter the pitches and actions for its row buttons.
+        // Give the adapter the pitches and a listener for taps and long presses.
         adapter = PitchAdapter(
             pitches = AppData.pitches.findAll(),
-            onEdit = { pitch -> editPitch(pitch) },
-            onDelete = { pitch -> deletePitch(pitch) }
+            listener = object : OnPitchListener {
+
+                // Tap a row to edit that pitch.
+                override fun onPitchClick(pitch: Pitch) {
+                    editPitch(pitch)
+                }
+
+                // Hold a row to delete that pitch.
+                override fun onPitchLongClick(pitch: Pitch): Boolean {
+                    deletePitch(pitch)
+                    return true
+                }
+            }
         )
 
         // Arrange pitch rows in a vertical scrolling list.
@@ -115,6 +128,8 @@ class MarkListActivity : AppCompatActivity() {
 
     // Open the form with the selected pitch's ID so it can be edited.
     private fun editPitch(pitch: Pitch) {
+        Timber.d("Editing pitch id=${pitch.id}, name=${pitch.name}")
+
         // Prepare an Intent for the existing add/edit screen.
         val intent = Intent(this, AddEditActivity::class.java)
 
@@ -125,13 +140,20 @@ class MarkListActivity : AppCompatActivity() {
         startActivity(intent)
     }
 
-    // Remove the selected pitch and refresh the visible list.
+    // Ask first, then remove the selected pitch and refresh the visible list.
     private fun deletePitch(pitch: Pitch) {
-        // Delete the pitch with this ID from the shared store.
-        AppData.pitches.delete(pitch.id)
+        AlertDialog.Builder(this)
+            .setTitle("Delete pitch")
+            .setMessage("Delete this pitch?")
+            .setPositiveButton("Delete") { _, _ ->
+                // Delete the pitch with this ID from the shared store.
+                AppData.pitches.delete(pitch.id)
+                Timber.d("Deleted pitch id=${pitch.id}")
 
-        // Ask the adapter to show the store's latest contents.
-        // Refresh the list while keeping the current search applied.
-        refreshPitches()
+                // Refresh the list while keeping the current search applied.
+                refreshPitches()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 }
