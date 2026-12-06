@@ -11,14 +11,18 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
 import ie.setu.fiveasidefinder.databinding.ActivityGoogleMapBinding
+import timber.log.Timber
 
 class GoogleMapActivity : AppCompatActivity(), OnMapReadyCallback {
 
     private lateinit var mMap: GoogleMap
     private lateinit var binding: ActivityGoogleMapBinding
+    // The Application object that holds the shared pitch store.
+    private lateinit var app: MainApp
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        app = application as MainApp
         enableEdgeToEdge()
 
         binding = ActivityGoogleMapBinding.inflate(layoutInflater)
@@ -30,21 +34,25 @@ class GoogleMapActivity : AppCompatActivity(), OnMapReadyCallback {
         mapFragment.getMapAsync(this)
     }
 
-    /**
-     * Manipulates the map once available.
-     * This callback is triggered when the map is ready to be used.
-     * This is where we can add markers or lines, add listeners or move the camera. In this case,
-     * we just add a marker near Sydney, Australia.
-     * If Google Play services is not installed on the device, the user will be prompted to install
-     * it inside the SupportMapFragment. This method will only be triggered once the user has
-     * installed Google Play services and returned to the app.
-     */
+    // Called when the map is ready: add the pitch markers and move the camera.
     override fun onMapReady(googleMap: GoogleMap) {
         mMap = googleMap
+        mMap.uiSettings.isZoomControlsEnabled = true
 
-        // Add a marker in Sydney and move the camera
-        val sydney = LatLng(-34.0, 151.0)
-        mMap.addMarker(MarkerOptions().position(sydney).title("Marker in Sydney"))
-        mMap.moveCamera(CameraUpdateFactory.newLatLng(sydney))
+        // Add a marker for each pitch, showing its name and description when tapped.
+        val pitches = app.pitches.findAll()
+        pitches.forEach { pitch ->
+            val position = LatLng(pitch.latitude, pitch.longitude)
+            mMap.addMarker(
+                MarkerOptions().position(position).title(pitch.name).snippet(pitch.description)
+            )
+        }
+        Timber.d("Showing ${pitches.size} pitches on the Google map")
+
+        // Move the camera to the first pitch.
+        pitches.firstOrNull()?.let { first ->
+            val position = LatLng(first.latitude, first.longitude)
+            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(position, 12f))
+        }
     }
 }
