@@ -14,6 +14,9 @@
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbarAdd"
+            android:background="?attr/colorPrimary"
+            app:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+            app:titleTextColor="?attr/colorOnPrimary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="72dp"
@@ -115,6 +118,7 @@
 
         <Button
             android:id="@+id/cancelButton"
+            android:backgroundTint="?attr/colorSecondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/button_cancel" />

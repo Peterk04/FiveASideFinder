@@ -1,8 +1,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.FiveASideFinder" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Pitch green as the main colour, orange as the accent. -->
+        <item name="colorPrimary">@color/pitch_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/pitch_green_light</item>
+        <item name="colorOnPrimaryContainer">@color/pitch_green_dark</item>
+        <item name="colorSecondary">@color/pitch_orange</item>
+        <item name="colorOnSecondary">@color/white</item>
     </style>
 
     <style name="Theme.FiveASideFinder" parent="Base.Theme.FiveASideFinder" />

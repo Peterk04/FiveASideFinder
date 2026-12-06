@@ -2,4 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Pitch greens used across the app. -->
+    <color name="pitch_green">#FF2E7D32</color>
+    <color name="pitch_green_dark">#FF1B5E20</color>
+    <color name="pitch_green_light">#FFC8E6C9</color>
+    <color name="pitch_green_night">#FF81C784</color>
+    <color name="pitch_green_night_container">#FF1B3A1D</color>
+
+    <!-- A warm accent for secondary buttons. -->
+    <color name="pitch_orange">#FFEF6C00</color>
+    <color name="pitch_orange_night">#FFFFB74D</color>
 </resources>

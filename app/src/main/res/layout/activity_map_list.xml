@@ -96,6 +96,7 @@
     <!-- Go back to the main menu. -->
     <Button
         android:id="@+id/mapBackButton"
+        android:backgroundTint="?attr/colorSecondary"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
