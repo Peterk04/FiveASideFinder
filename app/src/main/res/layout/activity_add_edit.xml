@@ -69,6 +69,13 @@
             android:hint="Longitude"
             android:inputType="numberDecimal|numberSigned" />
 
+        <!-- Open the map to choose the pitch's location. -->
+        <Button
+            android:id="@+id/buttonLoc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Set location" />
+
         <!-- Let the user pick a photo of the pitch. -->
         <Button
             android:id="@+id/imagePickButton"

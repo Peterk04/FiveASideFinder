@@ -4,6 +4,7 @@ package ie.setu.fiveasidefinder
 import android.widget.CheckBox
 // Use Android's dropdown control.
 import android.widget.Spinner
+import android.content.Intent
 import android.os.Bundle
 import android.net.Uri
 import android.widget.Button
@@ -73,6 +74,40 @@ class AddEditActivity : AppCompatActivity() {
             }
         findViewById<Button>(R.id.imagePickButton).setOnClickListener {
             imagePicker.launch(arrayOf("image/*"))
+        }
+
+        // Fill the coordinates with the point chosen on the map.
+        val mapPicker =
+            registerForActivityResult(
+                ActivityResultContracts.StartActivityForResult()
+            ) { result ->
+                if (result.resultCode == RESULT_OK) {
+                    val data = result.data ?: return@registerForActivityResult
+                    val selectedLatitude = data.getDoubleExtra("latitude", 0.0)
+                    val selectedLongitude = data.getDoubleExtra("longitude", 0.0)
+
+                    latitudeInput.setText(selectedLatitude.toString())
+                    longitudeInput.setText(selectedLongitude.toString())
+                }
+            }
+
+        // Open the map when Set location is tapped.
+        findViewById<Button>(R.id.buttonLoc).setOnClickListener {
+            val intent = Intent(this, MapPickerActivity::class.java)
+
+            // Start the map at the coordinates already in the form, if there are any.
+            val latitude = latitudeInput.text.toString().toDoubleOrNull()
+            val longitude = longitudeInput.text.toString().toDoubleOrNull()
+            if (latitude != null && longitude != null) {
+                intent.putExtra("latitude", latitude)
+                intent.putExtra("longitude", longitude)
+            }
+
+            // Pass the pitch's name and ID so the map can label it.
+            intent.putExtra("name", nameInput.text.toString().trim())
+            intent.putExtra("id", editingId ?: -1L)
+
+            mapPicker.launch(intent)
         }
 
         // Find the form's Save and Cancel buttons.
