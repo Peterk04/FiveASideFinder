@@ -51,6 +51,7 @@ class PitchMemStore(private val file: File) {
         pitch.validate()
         pitch.id = lastId.incrementAndGet()
         pitches.add(pitch)
+        save()
     }
     // boolean tells if a pitch with this id was updated
     fun update(pitch: Pitch): Boolean {
@@ -69,6 +70,7 @@ class PitchMemStore(private val file: File) {
             foundPitch.floodlights = pitch.floodlights
             // Save the chosen photo when an existing pitch is edited.
             foundPitch.imageUri = pitch.imageUri
+            save()
             true
         } else {
             false
@@ -81,6 +83,7 @@ class PitchMemStore(private val file: File) {
         val foundPitch = findOne(id)
         return if (foundPitch != null) {
             pitches.remove(foundPitch)
+            save()
             true
         } else {
             false
