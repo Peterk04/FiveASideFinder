@@ -1,5 +1,6 @@
 package ie.setu.fiveasidefinder
 
+import com.google.firebase.firestore.FirebaseFirestore
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import java.io.File
@@ -52,6 +53,7 @@ class PitchMemStore(private val file: File) {
         pitch.id = lastId.incrementAndGet()
         pitches.add(pitch)
         save()
+        saveToCloud(pitch)
     }
     // boolean tells if a pitch with this id was updated
     fun update(pitch: Pitch): Boolean {
@@ -71,6 +73,7 @@ class PitchMemStore(private val file: File) {
             // Save the chosen photo when an existing pitch is edited.
             foundPitch.imageUri = pitch.imageUri
             save()
+            saveToCloud(foundPitch)
             true
         } else {
             false
@@ -84,6 +87,7 @@ class PitchMemStore(private val file: File) {
         return if (foundPitch != null) {
             pitches.remove(foundPitch)
             save()
+            deleteFromCloud(id)
             true
         } else {
             false
@@ -94,5 +98,31 @@ class PitchMemStore(private val file: File) {
     // ? means can return null
     fun findOne(id: Long): Pitch? {
         return pitches.find { pitch -> pitch.id == id }
+    }
+
+    // Copy one pitch to the Firestore "pitches" collection, using its id as the document name.
+    private fun saveToCloud(pitch: Pitch) {
+        FirebaseFirestore.getInstance().collection("pitches")
+            .document(pitch.id.toString())
+            .set(pitch)
+    }
+
+    // Load the pitches back from Firestore, for when the phone has none saved yet.
+    fun loadFromCloud() {
+        FirebaseFirestore.getInstance().collection("pitches")
+            .get()
+            .addOnSuccessListener { result ->
+                pitches.clear()
+                pitches.addAll(result.toObjects(Pitch::class.java))
+                lastId.set(pitches.maxOfOrNull { it.id } ?: 0L)
+                save()
+            }
+    }
+
+    // Remove a deleted pitch from the Firestore "pitches" collection.
+    private fun deleteFromCloud(id: Long) {
+        FirebaseFirestore.getInstance().collection("pitches")
+            .document(id.toString())
+            .delete()
     }
 }
