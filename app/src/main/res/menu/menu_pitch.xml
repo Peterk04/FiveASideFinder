@@ -5,6 +5,7 @@
     <!-- Leave the form without saving. -->
     <item
         android:id="@+id/item_cancel"
+        android:icon="@drawable/close"
         android:title="@string/button_cancel"
         app:showAsAction="always" />
 </menu>

@@ -14,10 +14,10 @@
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbarAdd"
+            style="@style/PitchToolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="72dp"
-            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
+            app:theme="@style/ThemeOverlay.Material3.Dark.ActionBar" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
@@ -86,6 +86,7 @@
         <!-- Open the map to choose the pitch's location. -->
         <Button
             android:id="@+id/buttonLoc"
+            app:icon="@drawable/place"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/button_set_location" />
@@ -93,6 +94,7 @@
         <!-- Let the user pick a photo of the pitch. -->
         <Button
             android:id="@+id/imagePickButton"
+            app:icon="@drawable/image"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/button_choose_image" />
@@ -115,6 +117,7 @@
 
         <Button
             android:id="@+id/cancelButton"
+            android:backgroundTint="?attr/colorSecondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/button_cancel" />

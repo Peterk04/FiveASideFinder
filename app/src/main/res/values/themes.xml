@@ -1,9 +1,39 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.FiveASideFinder" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Pitch green as the main colour, orange as the accent. -->
+        <item name="colorPrimary">@color/pitch_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/pitch_green_light</item>
+        <item name="colorOnPrimaryContainer">@color/pitch_green_dark</item>
+        <item name="colorSecondary">@color/pitch_orange</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <!-- Fade between screens. -->
+        <item name="android:windowAnimationStyle">@style/FadeTransitions</item>
+    </style>
+
+    <!-- Use Android's built-in fade when a screen opens or closes. -->
+    <style name="FadeTransitions" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityOpenExitAnimation">@android:anim/fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityCloseExitAnimation">@android:anim/fade_out</item>
     </style>
 
     <style name="Theme.FiveASideFinder" parent="Base.Theme.FiveASideFinder" />
+
+    <!-- One look for every toolbar in the app. -->
+    <style name="PitchToolbar">
+        <item name="android:background">?attr/colorPrimary</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="titleTextColor">?attr/colorOnPrimary</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Material3.TitleLarge</item>
+    </style>
+
+    <!-- Splash screen: the football on pitch green, then the normal theme. -->
+    <style name="Theme.FiveASideFinder.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/pitch_green</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.FiveASideFinder</item>
+    </style>
 </resources>
