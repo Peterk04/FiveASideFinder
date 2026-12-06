@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import org.osmdroid.config.Configuration
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -18,6 +19,9 @@ class MapPickerActivity : AppCompatActivity() {
     private lateinit var map: MapView
     private var selectedPoint: GeoPoint? = null
     private var marker: Marker? = null
+    // The name and ID of the pitch being placed, sent by the form.
+    private var pitchName = ""
+    private var pitchId = -1L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,6 +38,8 @@ class MapPickerActivity : AppCompatActivity() {
         val lat = intent.getDoubleExtra("latitude", 52.245954)
         val lon = intent.getDoubleExtra("longitude", -7.139539)
         val start = GeoPoint(lat, lon)
+        pitchName = intent.getStringExtra("name") ?: ""
+        pitchId = intent.getLongExtra("id", -1L)
 
         map.controller.setZoom(18.0)
         map.controller.setCenter(start)
@@ -79,7 +85,7 @@ class MapPickerActivity : AppCompatActivity() {
         }
 
         marker?.position = point
-        marker?.title = "Selected location"
+        marker?.title = pitchName.ifBlank { "Selected location" }
         map.invalidate()
     }
 
@@ -95,7 +101,8 @@ class MapPickerActivity : AppCompatActivity() {
 
     // Show the pitches that are already saved.
     private fun showExistingMarkers() {
-        val pitches = AppData.pitches.findAll()
+        // Leave out the pitch being edited, since the selected marker shows it.
+        val pitches = AppData.pitches.findAll().filter { it.id != pitchId }
 
         pitches.forEach { pitch ->
             val point = GeoPoint(
@@ -107,6 +114,11 @@ class MapPickerActivity : AppCompatActivity() {
                 position = point
                 title = pitch.name
                 snippet = pitch.description
+                // Use a star so saved pitches look different from the selected point.
+                icon = ContextCompat.getDrawable(
+                    this@MapPickerActivity,
+                    android.R.drawable.star_big_on
+                )
                 setAnchor(
                     Marker.ANCHOR_CENTER,
                     Marker.ANCHOR_BOTTOM

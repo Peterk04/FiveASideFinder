@@ -94,6 +94,19 @@ class AddEditActivity : AppCompatActivity() {
         // Open the map when Set location is tapped.
         findViewById<Button>(R.id.buttonLoc).setOnClickListener {
             val intent = Intent(this, MapPickerActivity::class.java)
+
+            // Start the map at the coordinates already in the form, if there are any.
+            val latitude = latitudeInput.text.toString().toDoubleOrNull()
+            val longitude = longitudeInput.text.toString().toDoubleOrNull()
+            if (latitude != null && longitude != null) {
+                intent.putExtra("latitude", latitude)
+                intent.putExtra("longitude", longitude)
+            }
+
+            // Pass the pitch's name and ID so the map can label it.
+            intent.putExtra("name", nameInput.text.toString().trim())
+            intent.putExtra("id", editingId ?: -1L)
+
             mapPicker.launch(intent)
         }
 
