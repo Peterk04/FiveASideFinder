@@ -2,10 +2,12 @@ package ie.setu.fiveasidefinder.main
 
 import ie.setu.fiveasidefinder.Pitch
 import ie.setu.fiveasidefinder.PitchMemStore
+import java.io.File
 
 // declared store outside every function so all funcs can access it
 //val doesnt make the pitches immutable, pitches can still be added, edited and deleted
-val store = PitchMemStore()
+// the console app keeps its pitches in a JSON file next to where it runs
+val store = PitchMemStore(File("pitches.json"))
 
 // Keep showing the menu and run the chosen action until the user exits.
 fun main() {
