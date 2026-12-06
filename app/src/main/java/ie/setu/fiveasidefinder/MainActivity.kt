@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import timber.log.Timber
@@ -13,6 +14,8 @@ class MainActivity : AppCompatActivity() {
 
     // Show the XML menu and open the screen selected by each button.
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Show the splash screen while the app starts, before the normal setup.
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)

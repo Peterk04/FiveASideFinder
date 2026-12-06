@@ -11,4 +11,11 @@
     </style>
 
     <style name="Theme.FiveASideFinder" parent="Base.Theme.FiveASideFinder" />
+
+    <!-- Splash screen: the football on pitch green, then the normal theme. -->
+    <style name="Theme.FiveASideFinder.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/pitch_green</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.FiveASideFinder</item>
+    </style>
 </resources>
